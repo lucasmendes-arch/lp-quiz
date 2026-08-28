@@ -1115,11 +1115,9 @@
       promoOverlay.classList.add('open');
     }, 3000);
 
+    // O popup de desconto só fecha pelo X — clique fora não fecha
     document.getElementById('promoClose').onclick = function(){
       promoOverlay.classList.remove('open');
-    };
-    promoOverlay.onclick = function(e){
-      if(e.target === promoOverlay) promoOverlay.classList.remove('open');
     };
 
     document.getElementById('promoBtn').onclick = function(){
