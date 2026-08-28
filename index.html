@@ -73,7 +73,7 @@
       mask-image: linear-gradient(to top, black 92%, transparent 100%);
     }
 
-    /* Mobile: app-shell de altura fixa, sem scroll de página */
+    /* Mobile: página de altura fixa (sem scroll), card centralizado sobre o fundo */
     html, body{
       height: 100vh;
       height: 100dvh;
@@ -83,26 +83,21 @@
       padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
     }
     .stage{
-      height: 100vh;
-      height: 100dvh;
+      max-width: 480px;
+      max-height: 100%;
       display: flex;
       flex-direction: column;
-      max-width: 480px;
     }
     .wordmark{ margin-bottom: 10px; flex-shrink: 0; }
     .wordmark img{ height: 62px; }
     .card{
-      flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       padding: 22px 20px;
-      display: flex;
-      flex-direction: column;
     }
     .card::-webkit-scrollbar{ display: none; }
-    .card > *{ margin-block: auto; width: 100%; }
 
     .curl-wrap{ margin-bottom: 16px; }
     h1.q-title{ margin: 0 0 16px; font-size: clamp(21px, 5.4vw, 26px); }
