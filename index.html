@@ -494,6 +494,15 @@
     overflow-y: auto;
   }
   .modal-overlay.open .modal-card{ transform: translateY(0); }
+  .modal-card.promo-modal{
+    background: linear-gradient(155deg, var(--wine), #58212F);
+    text-align: center;
+    padding: 40px 26px 28px;
+  }
+  .modal-card.promo-modal .modal-close{ color: rgba(255,243,228,0.7); }
+  .modal-card.promo-modal .modal-close:hover{ color: #FFF3E4; }
+  .modal-card.promo-modal .promo-title{ font-size: 26px; }
+  .modal-card.promo-modal .promo-text{ font-size: 15px; }
   .modal-close{
     all:unset;
     cursor:pointer;
@@ -797,11 +806,11 @@
       ]
     },
     {
-      prompt: 'Fez alguma química nos últimos 6 meses?',
+      prompt: 'Fez alguma química nos últimos 3 meses?',
       options: [
-        { label: 'Sim, alisamento, progressiva ou relaxamento recente', pts: {acidificacao:3, soltura:1} },
-        { label: 'Sim, coloração ou mechas recente', pts: {sos_reparacao:2, choque_queratina:1} },
-        { label: 'Sim, entre 3 e 6 meses atrás', pts: {sos_reparacao:1} },
+        { label: 'Sim, alisamento ou progressiva', pts: {acidificacao:3, soltura:1} },
+        { label: 'Sim, soltura de cachos', pts: {soltura:3, acidificacao:1} },
+        { label: 'Sim, coloração ou mechas', pts: {sos_reparacao:2, choque_queratina:1} },
         { label: 'Não fiz nenhuma química', pts: {} }
       ]
     },
@@ -848,11 +857,10 @@
       ]
     },
     {
-      prompt: 'Você usa chapinha, babyliss ou escova progressiva com frequência?',
+      prompt: 'Você já conhece e utiliza os produtos do Rei dos Cachos?',
       options: [
-        { label: 'Sim, com frequência', pts: {soltura:2, acidificacao:1} },
-        { label: 'Raramente', pts: {cafe_verde:1} },
-        { label: 'Nunca uso', pts: {coco:1} }
+        { label: 'Não, ainda não conheço', pts: {} },
+        { label: 'Sim, já uso e recomendo', pts: {} }
       ]
     }
   ];
@@ -1014,12 +1022,8 @@
             '<button class="dot" data-i="1"></button>'+
           '</div>'+
         '</div>'+
-        '<div class="promo-card">'+
-          '<p class="promo-title">Parabéns! 🎉</p>'+
-          '<p class="promo-text">Você ganhou <strong>20% de desconto</strong> na compra do seu kit e no agendamento do seu procedimento aqui no salão!</p>'+
-          '<button class="promo-btn" id="promoBtn">Clique para resgatar</button>'+
-        '</div>'+
       '</div>'+
+      promoModalHTML()+
       modalHTML();
 
     setupCarousel();
@@ -1059,6 +1063,18 @@
     };
   }
 
+  function promoModalHTML(){
+    return ''+
+    '<div class="modal-overlay" id="promoOverlay">'+
+      '<div class="modal-card promo-modal">'+
+        '<button class="modal-close" id="promoClose" aria-label="Fechar">&times;</button>'+
+        '<p class="promo-title">Parabéns! 🎉</p>'+
+        '<p class="promo-text">Você ganhou <strong>20% de desconto</strong> na compra do seu kit e no agendamento do seu procedimento aqui no salão!</p>'+
+        '<button class="promo-btn" id="promoBtn">Clique para resgatar</button>'+
+      '</div>'+
+    '</div>';
+  }
+
   function modalHTML(){
     return ''+
     '<div class="modal-overlay" id="modalOverlay">'+
@@ -1093,7 +1109,21 @@
 
   function setupModal(){
     var overlay = document.getElementById('modalOverlay');
+    var promoOverlay = document.getElementById('promoOverlay');
+
+    setTimeout(function(){
+      promoOverlay.classList.add('open');
+    }, 3000);
+
+    document.getElementById('promoClose').onclick = function(){
+      promoOverlay.classList.remove('open');
+    };
+    promoOverlay.onclick = function(e){
+      if(e.target === promoOverlay) promoOverlay.classList.remove('open');
+    };
+
     document.getElementById('promoBtn').onclick = function(){
+      promoOverlay.classList.remove('open');
       overlay.classList.add('open');
     };
     document.getElementById('modalClose').onclick = function(){
