@@ -72,6 +72,57 @@
       -webkit-mask-image: linear-gradient(to top, black 92%, transparent 100%);
       mask-image: linear-gradient(to top, black 92%, transparent 100%);
     }
+
+    /* Mobile: app-shell de altura fixa, sem scroll de página */
+    html, body{
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    body{
+      padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    }
+    .stage{
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      max-width: 480px;
+    }
+    .wordmark{ margin-bottom: 10px; flex-shrink: 0; }
+    .wordmark img{ height: 62px; }
+    .card{
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card::-webkit-scrollbar{ display: none; }
+    .card > *{ margin-block: auto; width: 100%; }
+
+    .curl-wrap{ margin-bottom: 16px; }
+    h1.q-title{ margin: 0 0 16px; font-size: clamp(21px, 5.4vw, 26px); }
+    .options{ gap: 8px; }
+    .opt{ padding: 13px 15px; font-size: 14.5px; }
+    .nav-row{ margin-top: 16px; }
+
+    .intro h1{ font-size: clamp(24px, 6.4vw, 30px); margin: 0 0 12px; }
+    .intro p{ margin: 0 0 16px; font-size: 14.5px; }
+    .intro .meta{ margin-bottom: 16px; gap: 12px; }
+    .start-btn{ padding: 14px 28px; }
+
+    .result-img{ max-width: 150px; margin: 0 auto 12px; }
+    .result-type{ margin-bottom: 10px; }
+    h2.result-name{ font-size: clamp(24px, 7.4vw, 32px); }
+    .result-tag{ margin: 0 0 10px; }
+    .result-desc{ margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+    .carousel-wrap{ margin-bottom: 12px; }
+    .carousel-nav{ margin-top: 12px; padding: 12px 16px; }
+    .carousel-dots{ margin-top: 10px; }
   }
 
   .stage{
@@ -922,7 +973,7 @@
   function renderIntro(){
     card.innerHTML =
       '<div class="intro fade-slide">'+
-        '<p class="kicker">Diagnóstico capilar</p>'+
+        '<p class="kicker">Quiz Capilar</p>'+
         '<h1>Qual é o cuidado ideal<br>para o seu cacho?</h1>'+
         '<p>10 perguntas rápidas sobre sua curvatura, rotina e principais queixas. No final, você recebe a indicação de um kit ou procedimento feito sob medida para o seu fio.</p>'+
         '<div class="meta">'+
