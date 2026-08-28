@@ -369,6 +369,39 @@
     padding-right: 2px;
   }
   .carousel-slide .result-desc{ margin-bottom: 6px; }
+  .carousel-nav{
+    all:unset;
+    box-sizing:border-box;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 9px;
+    width:100%;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 999px;
+    background: var(--wine);
+    color: #FFF3E4;
+    font-weight: 700;
+    font-size: 14.5px;
+    box-shadow: 0 6px 18px rgba(110,42,59,0.28);
+    transition: transform .15s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .carousel-nav:hover{ background: #58212F; box-shadow: 0 8px 22px rgba(110,42,59,0.34); }
+  .carousel-nav:active{ transform: scale(0.98); }
+  .carousel-nav .nav-arrow{
+    font-size: 17px;
+    line-height: 1;
+    transition: transform .2s ease;
+  }
+  .carousel-nav.is-prev{
+    background: transparent;
+    color: var(--wine);
+    border: 1.5px solid var(--wine);
+    box-shadow: none;
+  }
+  .carousel-nav.is-prev:hover{ background: rgba(110,42,59,0.06); box-shadow: none; }
   .carousel-dots{
     display:flex;
     justify-content:center;
@@ -972,6 +1005,10 @@
             '<div class="carousel-slide">'+resultBlock(kitKey)+'</div>'+
             '<div class="carousel-slide">'+resultBlock(procKey)+'</div>'+
           '</div>'+
+          '<button class="carousel-nav" id="carouselNav" data-i="0">'+
+            '<span class="nav-label">Ver procedimento indicado</span>'+
+            '<span class="nav-arrow">&rarr;</span>'+
+          '</button>'+
           '<div class="carousel-dots">'+
             '<button class="dot active" data-i="0"></button>'+
             '<button class="dot" data-i="1"></button>'+
@@ -992,9 +1029,23 @@
   function setupCarousel(){
     var track = document.getElementById('carouselTrack');
     var dots = card.querySelectorAll('.dot');
+    var nav = document.getElementById('carouselNav');
+    var navLabel = nav.querySelector('.nav-label');
+    var navArrow = nav.querySelector('.nav-arrow');
+    var slideCount = card.querySelectorAll('.carousel-slide').length;
+
+    function syncNav(idx){
+      var atEnd = idx >= slideCount - 1;
+      nav.setAttribute('data-i', atEnd ? idx - 1 : idx + 1);
+      nav.classList.toggle('is-prev', atEnd);
+      navLabel.textContent = atEnd ? 'Ver kit indicado' : 'Ver procedimento indicado';
+      navArrow.innerHTML = atEnd ? '&larr;' : '&rarr;';
+    }
+
     track.addEventListener('scroll', function(){
       var idx = Math.round(track.scrollLeft / track.clientWidth);
       dots.forEach(function(d, i){ d.classList.toggle('active', i === idx); });
+      syncNav(idx);
     });
     dots.forEach(function(dot){
       dot.onclick = function(){
@@ -1002,6 +1053,10 @@
         track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
       };
     });
+    nav.onclick = function(){
+      var i = parseInt(nav.getAttribute('data-i'), 10);
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    };
   }
 
   function modalHTML(){
